@@ -22,7 +22,7 @@ if [ ! -d "logs" ]; then
 fi
 
 if [ ! -s "$log_file" ]; then
-    echo "Timestamp, Workout Completed" > "$log_file"
+    echo "Timestamp,Workout Completed" > "$log_file"
 fi
 
 # Let the user add a custom workout before the timer starts if n (nothing will happen)
