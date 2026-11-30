@@ -73,4 +73,4 @@ Timestamp,Workout Completed
 - [ ] Generate automated weekly progress summaries in the console
 
 ## Demo
-[Video Walkthrough Coming Soon - Paste Link Here]
+[https://drive.google.com/file/d/1zgspF1mTFnIpR8xptw8TXQudyN77o5_d/view?usp=sharing]
