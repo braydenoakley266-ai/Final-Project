@@ -1,42 +1,28 @@
 #!/bin/bash
 
-workout_file="workouts.txt"
+# Keep workouts in a list so the script works offline with no extra files
+workouts=(
+    "20 Pushups"
+    "30 Bodyweight Squats"
+    "1-Minute Plank"
+    "25 Jumping Jacks"
+    "15 Lunges per leg"
+    "30-Second Wall Sit"
+)
+
 log_file="logs/workout_log.csv"
 
-# Set break timer in seconds (3600 = 1 hour; use 5 while testing)
+# Set break timer in seconds (3600 = 1 hour; use 5 while testing so you don't wait an hour)
 wait_seconds=3600
 
-# Create a default workout file on first run so the script always has exercises ready
-if [ ! -s "$workout_file" ]; then
-    echo "20 Pushups" > "$workout_file"
-    echo "30 Bodyweight Squats" >> "$workout_file"
-    echo "1-Minute Plank" >> "$workout_file"
-    echo "25 Jumping Jacks" >> "$workout_file"
-    echo "15 Lunges per leg" >> "$workout_file"
-    echo "30-Second Wall Sit" >> "$workout_file"
-fi
-
-# Make sure the logs folder and CSV header exist before saving results
+# Make sure the logs folder and header exist even if the file starts empty
 if [ ! -d "logs" ]; then
     mkdir logs
 fi
 
 if [ ! -s "$log_file" ]; then
-    echo "Timestamp, Workout Completed" > "$log_file"
+    echo "Timestamp,Workout Completed" > "$log_file"
 fi
-
-# Let the user add a custom workout before the timer starts
-read -p "Want to add a custom workout first? (y/n): " add_choice
-if [ "$add_choice" = "y" ] || [ "$add_choice" = "Y" ]; then
-    read -p "Type your custom workout (example: 15 Burpees): " new_workout
-    if [ -n "$new_workout" ]; then
-        echo "$new_workout" >> "$workout_file"
-        echo "Added '$new_workout' to your workout list!"
-    fi
-fi
-
-# Load all default and custom workouts from the text file into a list
-mapfile -t workouts < "$workout_file"
 
 echo "Gaming Fitness Timer started! Press Ctrl+C anytime to stop."
 
