@@ -25,7 +25,7 @@ if [ ! -s "$log_file" ]; then
     echo "Timestamp, Workout Completed" > "$log_file"
 fi
 
-# Let the user add a custom workout before the timer starts
+# Let the user add a custom workout before the timer starts if n (nothing will happen)
 read -p "Want to add a custom workout first? (y/n): " add_choice
 if [ "$add_choice" = "y" ] || [ "$add_choice" = "Y" ]; then
     read -p "Type your custom workout (example: 15 Burpees): " new_workout
